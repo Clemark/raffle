@@ -29,3 +29,18 @@ export function randomIndex(n: number): number {
   while (buf[0] >= limit);
   return buf[0] % n;
 }
+
+/** Removes only the entry at this position. */
+export function removeOne(text: string, index: number): string {
+  return parseEntries(text)
+    .filter((_, i) => i !== index)
+    .join("\n");
+}
+
+/** Removes every entry with this name. Twitch names ignore case, so this does too. */
+export function removeAll(text: string, name: string): string {
+  const target = name.toLowerCase();
+  return parseEntries(text)
+    .filter((n) => n.toLowerCase() !== target)
+    .join("\n");
+}
