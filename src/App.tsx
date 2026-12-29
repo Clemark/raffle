@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer } from "react";
+import { useCallback, useEffect, useReducer, useState } from "react";
 import IdleReel from "./components/IdleReel";
 import Reel from "./components/Reel";
 import {
@@ -10,6 +10,7 @@ import {
   sortEntries,
 } from "./lib/entries";
 import { loadText, saveText } from "./lib/storage";
+import { useSettledText } from "./lib/useSettledText";
 
 type State = {
   text: string;
@@ -80,7 +81,14 @@ export default function App() {
     }),
   );
   const entries = parseEntries(text);
-  const edit = (next: string) => dispatch({ type: "edit", text: next });
+  const [typing, setTyping] = useState(false);
+  const reelText = useSettledText(text, typing); // only typing is delayed
+  const reelEntries = parseEntries(reelText);
+
+  const edit = (next: string, typed = false) => {
+    setTyping(typed);
+    dispatch({ type: "edit", text: next });
+  };
 
   useEffect(() => saveText(text), [text]);
 
@@ -90,6 +98,7 @@ export default function App() {
     if (spinning || entries.length === 0) return;
     const pick = () => entries[randomIndex(entries.length)];
     const picked = randomIndex(entries.length); // the winner is decided here
+    setTyping(false);
     const filler = (length: number) => Array.from({ length }, pick);
     dispatch({
       type: "spin",
@@ -120,10 +129,10 @@ export default function App() {
               {spinning ? "" : `Winner: ${entries[winner]}`}
             </p>
           </>
-        ) : entries.length === 0 ? (
+        ) : reelEntries.length === 0 ? (
           <p className="preview">Paste names, one per line, to get started.</p>
         ) : (
-          <IdleReel key={text} entries={entries} />
+          <IdleReel key={reelText} entries={reelEntries} />
         )}
 
         <div className="actions">
@@ -132,10 +141,20 @@ export default function App() {
           </button>
           {winner !== null && !spinning && (
             <>
-              <button onClick={() => dispatch({ type: "remove" })}>
+              <button
+                onClick={() => {
+                  setTyping(false);
+                  dispatch({ type: "remove" });
+                }}
+              >
                 Remove
               </button>
-              <button onClick={() => dispatch({ type: "removeAll" })}>
+              <button
+                onClick={() => {
+                  setTyping(false);
+                  dispatch({ type: "removeAll" });
+                }}
+              >
                 Remove all
               </button>
               <button onClick={() => dispatch({ type: "back" })}>
@@ -144,7 +163,14 @@ export default function App() {
             </>
           )}
           {undo !== null && !spinning && (
-            <button onClick={() => dispatch({ type: "undo" })}>Undo</button>
+            <button
+              onClick={() => {
+                setTyping(false);
+                dispatch({ type: "undo" });
+              }}
+            >
+              Undo
+            </button>
           )}
         </div>
       </section>
@@ -155,7 +181,7 @@ export default function App() {
           id="entries"
           value={text}
           readOnly={spinning}
-          onChange={(e) => edit(e.target.value)}
+          onChange={(e) => edit(e.target.value, true)}
           placeholder={"Alice\nBob\nCarl"}
           spellCheck={false}
         />
