@@ -38,9 +38,18 @@ body {
 }
 .stage h1 {
   margin: 0;
-  font-size: 2.5rem;
-  font-weight: 500;
-  color: var(--primary);
+  line-height: 0;
+}
+.stage h1 img {
+  display: block;
+  width: min(180px, 60vw);
+  height: auto;
+}
+.brand-byline {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
 }
 
 .reel {

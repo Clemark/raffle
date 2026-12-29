@@ -5,6 +5,7 @@ import {
   Shuffle,
   Upload,
 } from "lucide-react";
+import raffleLogo from "./assets/raffle.svg";
 import IdleReel from "./components/IdleReel";
 import Reel from "./components/Reel";
 import UndoNotice from "./components/UndoNotice";
@@ -181,7 +182,10 @@ export default function App() {
   return (
     <main className="app">
       <section className="stage">
-        <h1>Raffle</h1>
+        <h1>
+          <img src={raffleLogo} alt="Raffle" />
+        </h1>
+        <p className="brand-byline">by clemxnade</p>
         {winner !== null ? (
           <Reel strip={strip} onDone={done} />
         ) : reelEntries.length === 0 ? (
