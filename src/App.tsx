@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useReducer } from "react";
+import IdleReel from "./components/IdleReel";
 import Reel from "./components/Reel";
 import {
   parseEntries,
@@ -122,11 +123,7 @@ export default function App() {
         ) : entries.length === 0 ? (
           <p className="preview">Paste names, one per line, to get started.</p>
         ) : (
-          <ul className="preview">
-            {entries.map((name, i) => (
-              <li key={i}>{name}</li>
-            ))}
-          </ul>
+          <IdleReel key={text} entries={entries} />
         )}
 
         <div className="actions">

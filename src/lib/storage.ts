@@ -15,3 +15,21 @@ export function saveText(text: string): void {
     // Storage is blocked or full: the app still works, it just won't remember.
   }
 }
+
+const SPEED_KEY = "raffle:speed";
+
+export function loadSpeed(): number {
+  try {
+    return Number(localStorage.getItem(SPEED_KEY)) || 1;
+  } catch {
+    return 1;
+  }
+}
+
+export function saveSpeed(speed: number): void {
+  try {
+    localStorage.setItem(SPEED_KEY, String(speed));
+  } catch {
+    // Not remembering the speed is fine.
+  }
+}
