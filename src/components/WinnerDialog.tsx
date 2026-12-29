@@ -109,17 +109,17 @@ export default function WinnerDialog({
         <p>Winner</p>
         <h2 id="winner-name">{name}</h2>
         <div className="actions">
-          <button onClick={onDrawAgain}>
-            <RotateCw size={18} />
-            Draw again
-          </button>
           <button className="secondary" onClick={onRemove}>
             <Trash2 size={18} />
-            Remove entry
+            Remove
           </button>
           <button className="secondary" onClick={onRemoveAll}>
             <ListX size={18} />
             Remove all instances
+          </button>
+          <button className="draw-again" onClick={onDrawAgain}>
+            <RotateCw size={18} />
+            Draw again
           </button>
         </div>
       </div>

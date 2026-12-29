@@ -113,9 +113,9 @@ body {
   content: "";
   position: absolute;
   top: 50%;
-  left: -70px;
+  left: -80px;
   z-index: 1;
-  width: 116px;
+  width: 96px;
   height: 128px;
   background: var(--bg);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
@@ -527,7 +527,15 @@ button:disabled,
   overflow-wrap: anywhere;
 }
 .winner-dialog .actions {
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.winner-dialog .actions button {
+  min-width: 0;
+  white-space: nowrap;
+}
+.winner-dialog .actions .draw-again {
+  grid-column: 1 / -1;
 }
 button.secondary {
   color: var(--text);
@@ -535,13 +543,127 @@ button.secondary {
 }
 
 @media (max-width: 640px) {
+  :root {
+    --row: clamp(40px, 6vh, 52px);
+  }
+  .stage {
+    padding: 16px 0;
+  }
+  .stage h1 img {
+    width: min(140px, 52vw);
+  }
+  .brand-byline {
+    margin-top: 2px;
+    font-size: 0.6875rem;
+  }
   .panel {
     left: 16px;
     right: 16px;
     width: auto;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .panel > label:first-child {
+    padding-left: 40px;
+    line-height: 32px;
+  }
+  .toggle {
+    top: 24px;
+    left: 24px;
+    padding: 4px;
+  }
+  .toggle svg {
+    width: 24px;
+    height: 24px;
+  }
+  textarea {
+    padding: 8px;
+    font-size: 0.875rem;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .actions button,
+  .import {
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 0.875rem;
   }
   .reel {
     width: 100%;
+  }
+  .reel li {
+    padding-inline: 10vw;
+    font-size: calc(var(--row) * 0.5);
+  }
+  .lens {
+    top: calc(var(--row) * 3 - 16px);
+    height: calc(var(--row) + 32px);
+    padding-inline: 8px;
+    border-width: 8px;
+    border-radius: 14px;
+  }
+  .lens::before {
+    left: -56px;
+    width: 72px;
+    height: 96px;
+  }
+  .lens::after {
+    left: -21px;
+    width: 27px;
+    height: 36px;
+  }
+  .lens li {
+    font-size: min(calc(var(--row) * 0.72), 8vw);
+  }
+  .spin-controls {
+    margin: 10px 0;
+  }
+  .spin {
+    min-width: 190px;
+    padding: 8px 12px;
+    font-size: 1.2rem;
+  }
+  .speed {
+    font-size: 0.6875rem;
+  }
+  .speed input[type="range"] {
+    width: 84px;
+  }
+  .drop-overlay {
+    gap: 8px;
+    font-size: 1rem;
+    border-width: 2px;
+  }
+  .winner-content {
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .winner-dialog {
+    width: min(560px, 97vw);
+    max-width: min(560px, 97vw);
+  }
+  .winner-dialog p {
+    font-size: 1rem;
+  }
+  .winner-dialog h2 {
+    margin: 6px 0 20px;
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+  }
+  .winner-dialog .actions {
+    gap: 6px;
+  }
+  .winner-dialog .actions button {
+    min-height: 44px;
+    gap: 3px;
+    padding: 10px 4px;
+    font-size: 0.6875rem;
+  }
+  .winner-dialog .actions svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
   }
 }
 @media (max-width: 520px) {
