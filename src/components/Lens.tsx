@@ -31,11 +31,13 @@ export default function Lens({
 
   return (
     <div className="lens" aria-hidden="true">
-      <ul ref={copy}>
-        {names.map((name, i) => (
-          <li key={i}>{name}</li>
-        ))}
-      </ul>
+      <div className="lens-window">
+        <ul ref={copy}>
+          {names.map((name, i) => (
+            <li key={i}>{name}</li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

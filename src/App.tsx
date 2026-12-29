@@ -149,10 +149,11 @@ export default function App() {
     if (spinning || winner !== null || entries.length === 0) return;
     const n = entries.length;
     const picked = randomIndex(n); // the winner is decided here
-    // 48 rows in textbox order, wrapping around, with the winner at row 44 (3 rows follow it)
+    const stripLength = Math.max(48, n + 3);
+    const winnerRow = stripLength - 4;
     const strip = Array.from(
-      { length: 48 },
-      (_, i) => entries[(((picked - 44 + i) % n) + n) % n],
+      { length: stripLength },
+      (_, i) => entries[(((picked - winnerRow + i) % n) + n) % n],
     );
     setTyping(false);
     dispatch({ type: "spin", winner: picked, strip });
@@ -264,7 +265,10 @@ export default function App() {
           addFile(e.dataTransfer.files[0]);
         }}
       >
-        <label htmlFor="entries">Entries ({entries.length})</label>
+        <label htmlFor="entries">
+          <span>Entries</span>
+          <span>{entries.length}</span>
+        </label>
         <textarea
           id="entries"
           value={text}
