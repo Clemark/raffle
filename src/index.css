@@ -117,3 +117,37 @@ button:disabled {
   opacity: 0.4;
   cursor: default;
 }
+.reel {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 360px;
+  margin-block: auto;
+  overflow: hidden;
+}
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: 144px 0;
+  border-block: 3px solid var(--ticket);
+}
+.reel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.reel li {
+  height: 72px;
+  line-height: 72px;
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stage .winner {
+  flex: none;
+  min-height: 3rem;
+  font-size: 2rem;
+}
