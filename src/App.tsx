@@ -9,6 +9,7 @@ import {
   shuffleEntries,
   sortEntries,
 } from "./lib/entries";
+import { readNames } from "./lib/importFile";
 import { loadText, saveText } from "./lib/storage";
 import { useSettledText } from "./lib/useSettledText";
 
@@ -96,15 +97,15 @@ export default function App() {
 
   const spin = () => {
     if (spinning || entries.length === 0) return;
-    const pick = () => entries[randomIndex(entries.length)];
-    const picked = randomIndex(entries.length); // the winner is decided here
+    const n = entries.length;
+    const picked = randomIndex(n); // the winner is decided here
+    // 48 rows in textbox order, wrapping around, with the winner at row 45
+    const strip = Array.from(
+      { length: 48 },
+      (_, i) => entries[(((picked - 45 + i) % n) + n) % n],
+    );
     setTyping(false);
-    const filler = (length: number) => Array.from({ length }, pick);
-    dispatch({
-      type: "spin",
-      winner: picked,
-      strip: [...filler(45), entries[picked], ...filler(2)],
-    });
+    dispatch({ type: "spin", winner: picked, strip });
   };
 
   useEffect(() => {
@@ -196,6 +197,23 @@ export default function App() {
             Sort
           </button>
         </div>
+        <label className={spinning ? "import disabled" : "import"}>
+          Import TXT or CSV
+          <input
+            type="file"
+            accept=".txt,.csv"
+            disabled={spinning}
+            onChange={async (e) => {
+              const input = e.currentTarget;
+              const file = input.files?.[0];
+              if (!file) return;
+              const names = await readNames(file);
+              // Added after whatever is already in the box.
+              edit([text.trimEnd(), names.trim()].filter(Boolean).join("\n"));
+              input.value = ""; // lets the same file be picked again
+            }}
+          />
+        </label>
         <footer>Made by Clemark Cadapan</footer>
       </aside>
     </main>
