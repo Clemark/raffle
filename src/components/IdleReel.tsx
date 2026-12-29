@@ -1,24 +1,26 @@
-import { useEffect, useRef, useState } from "react";
-import { loadSpeed, saveSpeed } from "../lib/storage";
+import { useEffect, useRef } from "react";
+import Lens from "./Lens";
 
-const ROW = 72; // must match .reel li height in index.css
-
-export default function IdleReel({ entries }: { entries: string[] }) {
+export default function IdleReel({
+  entries,
+  speed,
+  reduced,
+}: {
+  entries: string[];
+  speed: number;
+  reduced: boolean;
+}) {
   const list = useRef<HTMLUListElement>(null);
   const animation = useRef<Animation | null>(null);
-  const [speed, setSpeed] = useState(loadSpeed); // names per second
-  const [reduced] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
   const count = entries.length;
-  const scrolls = count > 5 && !reduced;
+  const scrolls = count > 0 && !reduced;
 
   useEffect(() => {
     if (!scrolls) return;
     const running = list.current!.animate(
       [
         { transform: "translateY(0)" },
-        { transform: `translateY(-${count * ROW}px)` },
+        { transform: `translateY(-${(count / (count + 7)) * 100}%)` },
       ],
       { duration: count * 1000, iterations: Infinity },
     );
@@ -28,40 +30,30 @@ export default function IdleReel({ entries }: { entries: string[] }) {
 
   useEffect(() => {
     animation.current?.updatePlaybackRate(speed);
-    saveSpeed(speed);
   }, [speed, scrolls, count]);
 
-  // The first 5 names are repeated at the end so the loop has no gap.
-  const rows = scrolls ? [...entries, ...entries.slice(0, 5)] : entries;
+  // Repeat at least 7 rows so the loop has no gap, even with a short list.
+  const rows = scrolls
+    ? [
+        ...entries,
+        ...Array.from({ length: 7 }, (_, i) => entries[i % count]),
+      ]
+    : entries;
 
   return (
     <>
-      <div
-        className={reduced ? "reel manual" : "reel"}
-        onMouseEnter={() => animation.current?.pause()}
-        onMouseLeave={() => animation.current?.play()}
-      >
-        <ul ref={list}>
-          {rows.map((name, i) => (
-            <li key={i} aria-hidden={i >= count}>
-              {name}
-            </li>
-          ))}
-        </ul>
+      <div className="reel-frame">
+        <div className={reduced ? "reel manual" : "reel"}>
+          <ul ref={list}>
+            {rows.map((name, i) => (
+              <li key={i} aria-hidden={i >= count}>
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Lens source={list} names={rows} />
       </div>
-      {scrolls && (
-        <label className="speed">
-          Scroll speed
-          <input
-            type="range"
-            min="0.5"
-            max="5"
-            step="0.5"
-            value={speed}
-            onChange={(e) => setSpeed(Number(e.target.value))}
-          />
-        </label>
-      )}
     </>
   );
 }
