@@ -2,7 +2,6 @@ import { useCallback, useEffect, useReducer, useState } from "react";
 import {
   ArrowDownAZ,
   ChevronRight,
-  Play,
   Shuffle,
   Upload,
 } from "lucide-react";
@@ -214,9 +213,21 @@ export default function App() {
             className="spin"
             disabled={spinning || entries.length === 0}
             onClick={spin}
+            aria-label="SPIN"
           >
-            <Play size={22} fill="currentColor" />
-            Spin
+            <span className="spin-label" aria-hidden="true">
+              {"SPIN".split("").map((letter, index) => (
+                <span className="spin-letter" key={letter}>
+                  <span
+                    className="spin-letter-reel"
+                    style={{ transitionDelay: `${index * 70}ms` }}
+                  >
+                    <span>{letter}</span>
+                    <span>{letter}</span>
+                  </span>
+                </span>
+              ))}
+            </span>
           </button>
         </div>
       </section>

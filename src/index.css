@@ -89,12 +89,35 @@ body {
   inset: calc(var(--row) * 3) 0 auto;
   height: var(--row);
   overflow: hidden;
-  background: #27161f;
+  --lens-line: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--pink) 16%,
+    var(--pink) 84%,
+    transparent 100%
+  );
+  --lens-fill: linear-gradient(
+    to right,
+    transparent 0%,
+    color-mix(in srgb, var(--pink) 20%, var(--bg)) 16%,
+    color-mix(in srgb, var(--pink) 20%, var(--bg)) 84%,
+    transparent 100%
+  );
+  background:
+    var(--lens-line) top / 100% 2px no-repeat,
+    var(--lens-line) bottom / 100% 2px no-repeat,
+    var(--lens-fill);
   pointer-events: none;
 }
 .lens li {
+  position: relative;
+  left: 50%;
+  width: max-content;
+  min-width: 100%;
+  transform: translateX(-50%);
   font-size: calc(var(--row) * 0.82);
   color: #fff;
+  text-overflow: clip;
 }
 .speed {
   position: absolute;
@@ -179,6 +202,16 @@ button,
   font-weight: 500;
   border-radius: 10px;
   cursor: pointer;
+}
+button,
+.import {
+  transition:
+    transform 120ms ease,
+    filter 120ms ease;
+}
+button:active:not(:disabled),
+.import:active:not(.disabled) {
+  transform: translateY(2px);
 }
 button {
   color: #111113;
@@ -339,6 +372,28 @@ button:disabled,
   min-width: 240px;
   font-size: 1.5rem;
 }
+.spin-label {
+  display: inline-flex;
+  line-height: 1;
+}
+.spin-letter {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+.spin-letter-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 420ms ease-in-out;
+}
+.spin-letter-reel > span {
+  height: 1em;
+  line-height: 1;
+}
+.spin:hover .spin-letter-reel,
+.spin:focus-visible .spin-letter-reel {
+  transform: translateY(-50%);
+}
 .winner-dialog {
   width: min(560px, 92vw);
   padding: 32px;
@@ -399,8 +454,15 @@ button.secondary {
 @media (prefers-reduced-motion: reduce) {
   .panel,
   .toggle svg,
-  .undo-notice {
+  .undo-notice,
+  button,
+  .import,
+  .spin-letter-reel {
     transition: none;
     animation-duration: 0.01ms !important;
+  }
+  .spin:hover .spin-letter-reel,
+  .spin:focus-visible .spin-letter-reel {
+    transform: none;
   }
 }
