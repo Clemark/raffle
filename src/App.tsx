@@ -201,7 +201,7 @@ export default function App() {
         )}
 
         <div className="spin-controls">
-          {winner === null && reelEntries.length > 7 && !reduced && (
+          {winner === null && !reduced && (
             <label className="speed">
               Scroll speed
               <input
