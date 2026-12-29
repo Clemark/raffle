@@ -11,21 +11,21 @@ export default function Reel({
   const ref = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    // 7 rows are visible and the winner is 4th from the end, so it stops in the middle.
-    const endOffset = ((strip.length - 7) / strip.length) * 100;
-    const end = `translateY(-${endOffset}%)`;
+    // The winning row is fourth from the start, centered in the 7-row window.
+    const startOffset = ((strip.length - 7) / strip.length) * 100;
+    const start = `translateY(-${startOffset}%)`;
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     const overshootRows = 0.2 + Math.random() * 0.1;
-    const overshoot = `translateY(-${((strip.length - 7 + overshootRows) / strip.length) * 100}%)`;
+    const overshoot = `translateY(${(overshootRows / strip.length) * 100}%)`;
     const shakeRows = 0.04 + Math.random() * 0.04;
-    const shake = `translateY(-${((strip.length - 7 - shakeRows) / strip.length) * 100}%)`;
+    const shake = `translateY(-${(shakeRows / strip.length) * 100}%)`;
     const keyframes: Keyframe[] = reduced
-      ? [{ transform: "translateY(0)" }, { transform: end }]
+      ? [{ transform: start }, { transform: "translateY(0)" }]
       : [
           {
-            transform: "translateY(0)",
+            transform: start,
             offset: 0,
             easing: "cubic-bezier(0.25, 0.1, 0.25, 1)",
           },
@@ -35,7 +35,7 @@ export default function Reel({
             easing: "cubic-bezier(0.3, 0, 0.7, 1)",
           },
           {
-            transform: end,
+            transform: "translateY(0)",
             offset: 0.9725,
             easing: "cubic-bezier(0.3, 0, 0.7, 1)",
           },
@@ -44,7 +44,7 @@ export default function Reel({
             offset: 0.9875,
             easing: "cubic-bezier(0.3, 0, 0.7, 1)",
           },
-          { transform: end, offset: 1 },
+          { transform: "translateY(0)", offset: 1 },
         ];
     const animation = ref.current!.animate(
       keyframes,

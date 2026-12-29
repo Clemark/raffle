@@ -42,6 +42,8 @@ type Action =
   | { type: "undo" }
   | { type: "expireNotice" };
 
+const emptyReelEntries = ["Paste names", "One entry per line", "Start spinning"];
+
 function reducer(state: State, action: Action): State {
   if (action.type === "done") return { ...state, spinning: false };
   if (state.spinning) return state; // everything is locked during a spin
@@ -154,7 +156,7 @@ export default function App() {
     const strip = Array.from(
       { length: stripLength },
       (_, i) => entries[(((picked - winnerRow + i) % n) + n) % n],
-    );
+    ).reverse();
     setTyping(false);
     dispatch({ type: "spin", winner: picked, strip });
   };
@@ -189,6 +191,13 @@ export default function App() {
         <p className="brand-byline">by clemxnade</p>
         {winner !== null ? (
           <Reel strip={strip} onDone={done} />
+        ) : entries.length === 0 ? (
+          <IdleReel
+            key="empty"
+            entries={emptyReelEntries}
+            speed={speed}
+            reduced={reduced}
+          />
         ) : reelEntries.length === 0 ? (
           <p className="preview">Paste names, one per line, to get started.</p>
         ) : (
