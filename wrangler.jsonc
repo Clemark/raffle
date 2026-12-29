@@ -1,0 +1,6 @@
+{
+  "name": "raffle",
+  "compatibility_date": "2026-12-29",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "raffle.clemxnade.com", "custom_domain": true }],
+}
